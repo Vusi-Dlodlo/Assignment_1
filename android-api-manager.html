@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Manager — Android</title>
+  <link rel="stylesheet" href="./android-styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Outer wrapper — dark background with centered phone -->
+  <div class="phone-wrapper">
+    <div class="phone-frame">
+
+      <!-- ===== Android Status Bar ===== -->
+      <div class="status-bar">
+        <span class="status-time" id="statusTime">12:00</span>
+        <div class="status-icons">
+          <svg class="status-icon" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+          <svg class="status-icon" viewBox="0 0 24 24"><path d="M2 22h20V2z M17 7L2 22h15z"/></svg>
+          <svg class="status-icon battery-icon" viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM16 20H8V6h8v14z"/></svg>
+        </div>
+      </div>
+
+      <!-- ===== App Bar ===== -->
+      <div class="app-bar" id="appBar">
+        <button class="app-bar-back" id="appBarBack" style="display:none;" onclick="goBack()">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+        </button>
+        <h1 class="app-bar-title" id="appBarTitle">Dashboard</h1>
+        <div class="app-bar-actions">
+          <button class="app-bar-btn" onclick="toggleSearch()" id="searchToggle">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+          </button>
+          <button class="app-bar-btn" onclick="showNotifications()">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== Search Bar (hidden by default) ===== -->
+      <div class="search-bar" id="searchBar" style="display:none;">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#666"/></svg>
+        <input type="text" id="searchInput" placeholder="Search..." oninput="handleSearch(this.value)">
+        <button class="search-close" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="#666"/></svg>
+        </button>
+      </div>
+
+      <!-- ===== Page Content Area ===== -->
+      <div class="page-content" id="pageContent">
+
+        <!-- ————— PAGE: Dashboard ————— -->
+        <div class="page active" id="page-dashboard">
+          <div class="page-scroll">
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-purple">
+                <div class="kpi-value" id="kpiApis">24</div>
+                <div class="kpi-label">Total APIs</div>
+                <div class="kpi-trend up">+3 this week</div>
+              </div>
+              <div class="kpi-card kpi-teal">
+                <div class="kpi-value" id="kpiUsers">1,248</div>
+                <div class="kpi-label">Active Users</div>
+                <div class="kpi-trend up">+12%</div>
+              </div>
+              <div class="kpi-card kpi-orange">
+                <div class="kpi-value" id="kpiRequests">8.4K</div>
+                <div class="kpi-label">Requests/min</div>
+                <div class="kpi-trend down">-2%</div>
+              </div>
+              <div class="kpi-card kpi-green">
+                <div class="kpi-value" id="kpiUptime">99.9%</div>
+                <div class="kpi-label">Uptime</div>
+                <div class="kpi-trend up">Stable</div>
+              </div>
+            </div>
+
+            <!-- Traffic Chart -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>API Traffic (7 days)</h3>
+                <span class="chip chip-sm">Live</span>
+              </div>
+              <canvas id="trafficChart" width="340" height="180"></canvas>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+              <div class="card-header"><h3>Quick Actions</h3></div>
+              <div class="quick-actions">
+                <button class="quick-action-btn" onclick="navigateTo('onboard-users')">
+                  <div class="qa-icon qa-purple">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+                  </div>
+                  <span>Onboard User</span>
+                </button>
+                <button class="quick-action-btn" onclick="navigateTo('add-consumer')">
+                  <div class="qa-icon qa-teal">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+                  </div>
+                  <span>Add Consumer</span>
+                </button>
+                <button class="quick-action-btn" onclick="navigateTo('manage-apis')">
+                  <div class="qa-icon qa-orange">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14zM6 13h5v4H6v-4zm6-6h4v3h-4V7zM6 7h5v5H6V7zm6 4h4v6h-4v-6z" fill="currentColor"/></svg>
+                  </div>
+                  <span>Manage APIs</span>
+                </button>
+                <button class="quick-action-btn" onclick="navigateTo('system-view')">
+                  <div class="qa-icon qa-green">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h.71C7.37 7.69 9.48 6 12 6a5.5 5.5 0 015.6 4.51l.34 1.49H19c1.66 0 3 1.34 3 3s-1.34 3-3 3z" fill="currentColor"/></svg>
+                  </div>
+                  <span>System View</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+              <div class="card-header"><h3>Recent Activity</h3></div>
+              <div class="activity-list" id="activityList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ————— PAGE: Manage APIs ————— -->
+        <div class="page" id="page-manage-apis">
+          <div class="page-scroll">
+            <!-- Filter Chips -->
+            <div class="filter-chips">
+              <button class="chip chip-filter active" onclick="filterAPIs('all', this)">All</button>
+              <button class="chip chip-filter" onclick="filterAPIs('active', this)">Active</button>
+              <button class="chip chip-filter" onclick="filterAPIs('inactive', this)">Inactive</button>
+              <button class="chip chip-filter" onclick="filterAPIs('deprecated', this)">Deprecated</button>
+            </div>
+            <div class="api-list" id="apiList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <!-- FAB -->
+          <button class="fab" onclick="showAddApiDialog()">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="white"/></svg>
+          </button>
+        </div>
+
+        <!-- ————— PAGE: Manage Users ————— -->
+        <div class="page" id="page-manage-users">
+          <div class="page-scroll">
+            <div class="filter-chips">
+              <button class="chip chip-filter active" onclick="filterUsers('all', this)">All</button>
+              <button class="chip chip-filter" onclick="filterUsers('admin', this)">Admin</button>
+              <button class="chip chip-filter" onclick="filterUsers('developer', this)">Developer</button>
+              <button class="chip chip-filter" onclick="filterUsers('viewer', this)">Viewer</button>
+            </div>
+            <div class="user-list" id="userList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <button class="fab" onclick="navigateTo('onboard-users')">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="white"/></svg>
+          </button>
+        </div>
+
+        <!-- ————— PAGE: System View ————— -->
+        <div class="page" id="page-system-view">
+          <div class="page-scroll">
+            <!-- System Health -->
+            <div class="system-health-grid">
+              <div class="health-card health-good">
+                <div class="health-indicator"></div>
+                <div class="health-info">
+                  <div class="health-title">API Gateway</div>
+                  <div class="health-status">Operational</div>
+                </div>
+                <div class="health-uptime">99.99%</div>
+              </div>
+              <div class="health-card health-good">
+                <div class="health-indicator"></div>
+                <div class="health-info">
+                  <div class="health-title">Auth Service</div>
+                  <div class="health-status">Operational</div>
+                </div>
+                <div class="health-uptime">99.95%</div>
+              </div>
+              <div class="health-card health-warning">
+                <div class="health-indicator"></div>
+                <div class="health-info">
+                  <div class="health-title">Rate Limiter</div>
+                  <div class="health-status">Degraded</div>
+                </div>
+                <div class="health-uptime">98.2%</div>
+              </div>
+              <div class="health-card health-good">
+                <div class="health-indicator"></div>
+                <div class="health-info">
+                  <div class="health-title">Database</div>
+                  <div class="health-status">Operational</div>
+                </div>
+                <div class="health-uptime">99.98%</div>
+              </div>
+            </div>
+
+            <!-- Gauges -->
+            <div class="gauge-row">
+              <div class="gauge-card">
+                <canvas id="cpuGauge" width="120" height="120"></canvas>
+                <div class="gauge-label">CPU Usage</div>
+                <div class="gauge-value" id="cpuValue">42%</div>
+              </div>
+              <div class="gauge-card">
+                <canvas id="memGauge" width="120" height="120"></canvas>
+                <div class="gauge-label">Memory</div>
+                <div class="gauge-value" id="memValue">67%</div>
+              </div>
+              <div class="gauge-card">
+                <canvas id="diskGauge" width="120" height="120"></canvas>
+                <div class="gauge-label">Disk I/O</div>
+                <div class="gauge-value" id="diskValue">31%</div>
+              </div>
+            </div>
+
+            <!-- Response Time Chart -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Response Time (ms)</h3>
+                <span class="chip chip-sm chip-warning">Avg: 142ms</span>
+              </div>
+              <canvas id="responseChart" width="340" height="160"></canvas>
+            </div>
+
+            <!-- System Logs -->
+            <div class="card">
+              <div class="card-header">
+                <h3>System Logs</h3>
+                <button class="text-btn" onclick="refreshLogs()">Refresh</button>
+              </div>
+              <div class="log-list" id="logList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ————— PAGE: Onboard Users ————— -->
+        <div class="page" id="page-onboard-users">
+          <div class="page-scroll">
+            <!-- Stepper -->
+            <div class="stepper">
+              <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Info</div>
+              </div>
+              <div class="step-line active"></div>
+              <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Role</div>
+              </div>
+              <div class="step-line"></div>
+              <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Permissions</div>
+              </div>
+              <div class="step-line"></div>
+              <div class="step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Review</div>
+              </div>
+            </div>
+
+            <!-- Step 1: User Info -->
+            <div class="form-step active" id="step1">
+              <div class="card form-card">
+                <h3 class="form-section-title">User Information</h3>
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" id="obFullName" placeholder="Enter full name">
+                  <span class="form-error" id="errFullName"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-input" id="obEmail" placeholder="user@company.com">
+                  <span class="form-error" id="errEmail"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Department</label>
+                  <select class="form-input form-select" id="obDepartment">
+                    <option value="">Select department</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="product">Product</option>
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="operations">Operations</option>
+                  </select>
+                  <span class="form-error" id="errDepartment"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-input" id="obPhone" placeholder="+1 (555) 000-0000">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="nextStep(1)">Continue</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Role Assignment -->
+            <div class="form-step" id="step2">
+              <div class="card form-card">
+                <h3 class="form-section-title">Role Assignment</h3>
+                <div class="role-options">
+                  <label class="role-option">
+                    <input type="radio" name="obRole" value="admin">
+                    <div class="role-card">
+                      <div class="role-icon role-admin">A</div>
+                      <div class="role-details">
+                        <div class="role-name">Administrator</div>
+                        <div class="role-desc">Full system access, user management, API configuration</div>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="role-option">
+                    <input type="radio" name="obRole" value="developer" checked>
+                    <div class="role-card">
+                      <div class="role-icon role-dev">D</div>
+                      <div class="role-details">
+                        <div class="role-name">Developer</div>
+                        <div class="role-desc">API access, testing, documentation, limited config</div>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="role-option">
+                    <input type="radio" name="obRole" value="viewer">
+                    <div class="role-card">
+                      <div class="role-icon role-viewer">V</div>
+                      <div class="role-details">
+                        <div class="role-name">Viewer</div>
+                        <div class="role-desc">Read-only access to dashboards and documentation</div>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-outline" onclick="prevStep(2)">Back</button>
+                  <button class="btn btn-primary" onclick="nextStep(2)">Continue</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Permissions -->
+            <div class="form-step" id="step3">
+              <div class="card form-card">
+                <h3 class="form-section-title">Permissions</h3>
+                <div class="permission-list">
+                  <label class="permission-item">
+                    <span class="perm-text">View Dashboard</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="view_dashboard" checked>
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">Manage APIs</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="manage_apis" checked>
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">Create API Keys</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="create_keys">
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">View Analytics</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="view_analytics" checked>
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">Manage Users</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="manage_users">
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">System Configuration</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="system_config">
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">Delete Resources</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="delete_resources">
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                  <label class="permission-item">
+                    <span class="perm-text">Billing Access</span>
+                    <div class="toggle-switch">
+                      <input type="checkbox" class="perm-check" value="billing">
+                      <span class="toggle-slider"></span>
+                    </div>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-outline" onclick="prevStep(3)">Back</button>
+                  <button class="btn btn-primary" onclick="nextStep(3)">Continue</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Review -->
+            <div class="form-step" id="step4">
+              <div class="card form-card">
+                <h3 class="form-section-title">Review &amp; Confirm</h3>
+                <div class="review-section" id="reviewContent">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-outline" onclick="prevStep(4)">Back</button>
+                  <button class="btn btn-primary" onclick="submitOnboarding()">Create User</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ————— PAGE: Add Consumer ————— -->
+        <div class="page" id="page-add-consumer">
+          <div class="page-scroll">
+            <div class="card form-card">
+              <h3 class="form-section-title">Consumer Details</h3>
+              <div class="form-group">
+                <label class="form-label">Application Name</label>
+                <input type="text" class="form-input" id="consAppName" placeholder="My Application">
+                <span class="form-error" id="errConsApp"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Organization</label>
+                <input type="text" class="form-input" id="consOrg" placeholder="Acme Corp">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Email</label>
+                <input type="email" class="form-input" id="consEmail" placeholder="dev@acme.com">
+                <span class="form-error" id="errConsEmail"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-input form-textarea" id="consDesc" placeholder="Describe the use case..." rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="card form-card">
+              <h3 class="form-section-title">API Key Configuration</h3>
+              <div class="api-key-preview">
+                <div class="key-label">Generated API Key</div>
+                <div class="key-value" id="generatedKey">Click generate to create key</div>
+                <button class="btn btn-outline btn-sm" onclick="generateApiKey()">Generate Key</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Key Expiration</label>
+                <select class="form-input form-select" id="consExpiry">
+                  <option value="30">30 Days</option>
+                  <option value="90" selected>90 Days</option>
+                  <option value="180">180 Days</option>
+                  <option value="365">1 Year</option>
+                  <option value="0">Never</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card form-card">
+              <h3 class="form-section-title">Rate Limiting</h3>
+              <div class="form-group">
+                <label class="form-label">Requests per Minute</label>
+                <input type="range" class="form-range" id="consRateLimit" min="10" max="1000" value="100" oninput="updateRateLabel(this.value)">
+                <div class="range-labels">
+                  <span>10</span>
+                  <span class="range-current" id="rateLimitValue">100 req/min</span>
+                  <span>1000</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Daily Quota</label>
+                <select class="form-input form-select" id="consDailyQuota">
+                  <option value="1000">1,000 requests</option>
+                  <option value="10000" selected>10,000 requests</option>
+                  <option value="100000">100,000 requests</option>
+                  <option value="0">Unlimited</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card form-card">
+              <h3 class="form-section-title">API Endpoints Access</h3>
+              <div class="endpoint-list">
+                <label class="endpoint-item">
+                  <div class="toggle-switch">
+                    <input type="checkbox" class="endpoint-check" value="/api/v1/users" checked>
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <div class="endpoint-info">
+                    <span class="endpoint-method get">GET</span>
+                    <span class="endpoint-path">/api/v1/users</span>
+                  </div>
+                </label>
+                <label class="endpoint-item">
+                  <div class="toggle-switch">
+                    <input type="checkbox" class="endpoint-check" value="/api/v1/users" checked>
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <div class="endpoint-info">
+                    <span class="endpoint-method post">POST</span>
+                    <span class="endpoint-path">/api/v1/users</span>
+                  </div>
+                </label>
+                <label class="endpoint-item">
+                  <div class="toggle-switch">
+                    <input type="checkbox" class="endpoint-check" value="/api/v1/products">
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <div class="endpoint-info">
+                    <span class="endpoint-method get">GET</span>
+                    <span class="endpoint-path">/api/v1/products</span>
+                  </div>
+                </label>
+                <label class="endpoint-item">
+                  <div class="toggle-switch">
+                    <input type="checkbox" class="endpoint-check" value="/api/v1/orders" checked>
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <div class="endpoint-info">
+                    <span class="endpoint-method get">GET</span>
+                    <span class="endpoint-path">/api/v1/orders</span>
+                  </div>
+                </label>
+                <label class="endpoint-item">
+                  <div class="toggle-switch">
+                    <input type="checkbox" class="endpoint-check" value="/api/v1/analytics">
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <div class="endpoint-info">
+                    <span class="endpoint-method get">GET</span>
+                    <span class="endpoint-path">/api/v1/analytics</span>
+                  </div>
+                </label>
+                <label class="endpoint-item">
+                  <div class="toggle-switch">
+                    <input type="checkbox" class="endpoint-check" value="/api/v1/webhooks">
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <div class="endpoint-info">
+                    <span class="endpoint-method post">POST</span>
+                    <span class="endpoint-path">/api/v1/webhooks</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="submitConsumer()" style="margin: 0 16px 24px;">Register Consumer</button>
+          </div>
+        </div>
+
+      </div><!-- /page-content -->
+
+      <!-- ===== Bottom Navigation ===== -->
+      <div class="bottom-nav">
+        <button class="nav-item active" onclick="navigateTo('dashboard')" data-page="dashboard">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('manage-apis')" data-page="manage-apis">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14zM6 13h5v4H6v-4zm6-6h4v3h-4V7zM6 7h5v5H6V7zm6 4h4v6h-4v-6z" fill="currentColor"/></svg>
+          <span>APIs</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('manage-users')" data-page="manage-users">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></svg>
+          <span>Users</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('system-view')" data-page="system-view">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z" fill="currentColor"/></svg>
+          <span>System</span>
+        </button>
+      </div>
+
+    </div><!-- /phone-frame -->
+  </div><!-- /phone-wrapper -->
+
+  <!-- ===== Snackbar ===== -->
+  <div class="snackbar" id="snackbar"></div>
+
+  <!-- ===== Dialog Overlay ===== -->
+  <div class="dialog-overlay" id="dialogOverlay" onclick="closeDialog()">
+    <div class="dialog" onclick="event.stopPropagation()">
+      <div class="dialog-title" id="dialogTitle">Add New API</div>
+      <div class="dialog-body" id="dialogBody">
+        <!-- Dynamic content -->
+      </div>
+      <div class="dialog-actions" id="dialogActions">
+        <button class="btn btn-text" onclick="closeDialog()">Cancel</button>
+        <button class="btn btn-text btn-primary-text" id="dialogConfirm">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./android-app.js"></script>
+</body>
+</html>
