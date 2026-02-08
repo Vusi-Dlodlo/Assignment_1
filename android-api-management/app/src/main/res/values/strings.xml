@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">API Management</string>
+
+    <!-- Activity Titles -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="manage_api_title">Manage APIs</string>
+    <string name="manage_users_title">Manage Users</string>
+    <string name="onboard_user_title">Onboard User</string>
+    <string name="add_consumer_title">Add Consumer</string>
+    <string name="api_details_title">API Details</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_welcome">Welcome to API Management System</string>
+    <string name="dashboard_overview">System Overview</string>
+    <string name="total_apis">Total APIs</string>
+    <string name="active_apis">Active APIs</string>
+    <string name="total_users">Total Users</string>
+    <string name="active_users">Active Users</string>
+    <string name="total_consumers">Total Consumers</string>
+    <string name="total_requests">Total Requests</string>
+    <string name="recent_activities">Recent Activities</string>
+
+    <!-- Menu Items -->
+    <string name="menu_dashboard">Dashboard</string>
+    <string name="menu_manage_apis">Manage APIs</string>
+    <string name="menu_manage_users">Manage Users</string>
+    <string name="menu_onboard_user">Onboard User</string>
+    <string name="menu_add_consumer">Add Consumer</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_logout">Logout</string>
+
+    <!-- API Management -->
+    <string name="api_name">API Name</string>
+    <string name="api_endpoint">Endpoint</string>
+    <string name="api_method">Method</string>
+    <string name="api_status">Status</string>
+    <string name="api_version">Version</string>
+    <string name="api_description">Description</string>
+    <string name="api_category">Category</string>
+    <string name="api_base_url">Base URL</string>
+    <string name="add_new_api">Add New API</string>
+    <string name="edit_api">Edit API</string>
+    <string name="delete_api">Delete API</string>
+
+    <!-- User Management -->
+    <string name="user_name">Username</string>
+    <string name="user_email">Email</string>
+    <string name="user_full_name">Full Name</string>
+    <string name="user_role">Role</string>
+    <string name="user_department">Department</string>
+    <string name="user_phone">Phone Number</string>
+    <string name="user_status">Status</string>
+    <string name="add_new_user">Add New User</string>
+    <string name="edit_user">Edit User</string>
+    <string name="delete_user">Delete User</string>
+
+    <!-- Consumer Management -->
+    <string name="consumer_name">Consumer Name</string>
+    <string name="consumer_company">Company Name</string>
+    <string name="consumer_email">Email</string>
+    <string name="consumer_api_key">API Key</string>
+    <string name="consumer_tier">Subscription Tier</string>
+    <string name="consumer_rate_limit">Rate Limit (req/min)</string>
+    <string name="consumer_contact">Contact Person</string>
+    <string name="consumer_phone">Phone Number</string>
+    <string name="consumer_address">Address</string>
+    <string name="generate_api_key">Generate API Key</string>
+    <string name="add_new_consumer">Add New Consumer</string>
+    <string name="edit_consumer">Edit Consumer</string>
+    <string name="delete_consumer">Delete Consumer</string>
+
+    <!-- Buttons -->
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_search">Search</string>
+    <string name="btn_filter">Filter</string>
+
+    <!-- Messages -->
+    <string name="success_api_added">API added successfully</string>
+    <string name="success_api_updated">API updated successfully</string>
+    <string name="success_api_deleted">API deleted successfully</string>
+    <string name="success_user_added">User added successfully</string>
+    <string name="success_user_updated">User updated successfully</string>
+    <string name="success_user_deleted">User deleted successfully</string>
+    <string name="success_consumer_added">Consumer added successfully</string>
+    <string name="success_consumer_updated">Consumer updated successfully</string>
+    <string name="success_consumer_deleted">Consumer deleted successfully</string>
+    <string name="error_empty_field">Please fill all required fields</string>
+    <string name="error_invalid_email">Invalid email format</string>
+    <string name="confirm_delete">Are you sure you want to delete?</string>
+
+    <!-- Status Values -->
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_suspended">Suspended</string>
+    <string name="status_deprecated">Deprecated</string>
+
+    <!-- Roles -->
+    <string name="role_admin">Admin</string>
+    <string name="role_developer">Developer</string>
+    <string name="role_viewer">Viewer</string>
+
+    <!-- Subscription Tiers -->
+    <string name="tier_free">Free</string>
+    <string name="tier_basic">Basic</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_enterprise">Enterprise</string>
+
+    <!-- Empty States -->
+    <string name="empty_apis">No APIs found</string>
+    <string name="empty_users">No users found</string>
+    <string name="empty_consumers">No consumers found</string>
+</resources>

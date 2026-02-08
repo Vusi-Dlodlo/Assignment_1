@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:title="@string/menu_dashboard" />
+        <item
+            android:id="@+id/nav_manage_apis"
+            android:title="@string/menu_manage_apis" />
+        <item
+            android:id="@+id/nav_manage_users"
+            android:title="@string/menu_manage_users" />
+        <item
+            android:id="@+id/nav_onboard_user"
+            android:title="@string/menu_onboard_user" />
+        <item
+            android:id="@+id/nav_add_consumer"
+            android:title="@string/menu_add_consumer" />
+    </group>
+</menu>

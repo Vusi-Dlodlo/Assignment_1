@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.APIManagement"
+        tools:targetApi="31">
+
+        <!-- Dashboard Activity (Main Entry Point) -->
+        <activity
+            android:name=".activities.DashboardActivity"
+            android:exported="true"
+            android:label="@string/dashboard_title"
+            android:theme="@style/Theme.APIManagement">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Manage API Activity -->
+        <activity
+            android:name=".activities.ManageApiActivity"
+            android:exported="false"
+            android:label="@string/manage_api_title"
+            android:parentActivityName=".activities.DashboardActivity" />
+
+        <!-- Manage Users Activity -->
+        <activity
+            android:name=".activities.ManageUsersActivity"
+            android:exported="false"
+            android:label="@string/manage_users_title"
+            android:parentActivityName=".activities.DashboardActivity" />
+
+        <!-- Onboard User Activity -->
+        <activity
+            android:name=".activities.OnboardUserActivity"
+            android:exported="false"
+            android:label="@string/onboard_user_title"
+            android:parentActivityName=".activities.DashboardActivity" />
+
+        <!-- Add Consumer Activity -->
+        <activity
+            android:name=".activities.AddConsumerActivity"
+            android:exported="false"
+            android:label="@string/add_consumer_title"
+            android:parentActivityName=".activities.DashboardActivity" />
+
+        <!-- API Details Activity -->
+        <activity
+            android:name=".activities.ApiDetailsActivity"
+            android:exported="false"
+            android:label="@string/api_details_title"
+            android:parentActivityName=".activities.ManageApiActivity" />
+
+    </application>
+
+</manifest>
