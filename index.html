@@ -1,159 +1,215 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Readverse — Ebook App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <div>
+          <p class="brand-title">Readverse</p>
+          <p class="brand-subtitle">Android ebook companion</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#home">Home</a>
+        <a href="#library">Library</a>
+        <a href="#community">Community</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#settings">Settings</a>
+      </nav>
+      <button class="primary-button">Connect Firebase</button>
+    </header>
 
-<head>
-  <title>My Website</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="https://kit.fontawesome.com/cb6dbcb9a2.js" crossorigin="anonymous"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
-</head>
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-content">
+          <p class="pill">Offline + Drive sync • EPUB, PDF, MOBI</p>
+          <h1>All your ebooks, progress, and challenges in one immersive Android app.</h1>
+          <p class="hero-copy">
+            Readverse keeps your library synced locally and to Google Drive, tracks your reading streaks,
+            and delivers a true page-turn experience with an immersive reader mode.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button">Start Reading</button>
+            <button class="ghost-button">Explore Library</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <h3>4.8★</h3>
+              <p>Reader satisfaction</p>
+            </div>
+            <div>
+              <h3>120k</h3>
+              <p>Books indexed</p>
+            </div>
+            <div>
+              <h3>365</h3>
+              <p>Daily streaks supported</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="phone-frame">
+            <div class="screen">
+              <div class="screen-header">
+                <span>Reading mode</span>
+                <span class="dots">•••</span>
+              </div>
+              <div class="page">
+                <div class="page-shadow"></div>
+                <p>
+                  “The reader fades into immersive mode, the page curls with a gentle shadow, and your
+                  progress syncs instantly.”
+                </p>
+                <div class="page-footer">
+                  <span>Chapter 8</span>
+                  <span>62%</span>
+                </div>
+              </div>
+              <div class="reader-toolbar">
+                <span>Font</span>
+                <span>Brightness</span>
+                <span>Notes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<body>
-  <section class="hero">
-    <div class="container">
-      <header>
-        <a href="#" class="brand"><img src="./images/logo.png" alt="brand" /></a>
-        <nav class="nav">
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
+      <section id="library" class="section">
+        <div class="section-header">
+          <h2>Your Smart Library</h2>
+          <p>Unified local + Google Drive storage with smart filters and fast search.</p>
+        </div>
+        <div class="card-grid">
+          <article class="feature-card">
+            <h3>Local + Drive Sync</h3>
+            <p>Every book is stored offline for fast reading and mirrored to Google Drive for backup.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Advanced Filters</h3>
+            <p>Filter by format, genre, tags, reading status, or device to find your next read fast.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Metadata Enrichment</h3>
+            <p>Auto-fetch covers, summaries, author bios, and series data from trusted catalogs.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split">
+        <div>
+          <h2>Immersive Reading Experience</h2>
+          <ul class="feature-list">
+            <li>Realistic page flip animation with haptic-ready timing.</li>
+            <li>Immersive mode hides system UI for distraction-free reading.</li>
+            <li>Night, sepia, and AMOLED themes with adaptive brightness.</li>
+            <li>Support for EPUB, PDF, MOBI, AZW3, and CBZ.</li>
           </ul>
-        </nav>
-        <a href="#" class="button submit" type="button">Button</a>
-      </header>
-      <div class="banner">
-        <div class="banner_details">
-          <h1>Welcome to My Website!</h1>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam quod repellat natus</p>
-          <div class="banner_btn">
-            <a href="#">Our Work</a>
-            <a href="#">Know more</a>
+        </div>
+        <div class="panel">
+          <h3>Reading Tracker</h3>
+          <p>Daily minutes, pages read, reading speed, and completion goals.</p>
+          <div class="progress">
+            <div class="progress-bar" style="width: 72%"></div>
+          </div>
+          <div class="progress-meta">
+            <span>72% of weekly goal</span>
+            <span>3-day streak</span>
           </div>
         </div>
-        <div class="banner_img">
-          <img src="./images/mac code.jpeg" alt="banner">
-        </div>
-      </div>
-    </div>
-  </section>
-  <main>
-    <div class="feature-content">
-      <div class="feature-content_header">
-        <h3>Featured Items</h3>
-      </div>
-      <div class="feature-content_cards">
-        <div class="card-feature_group">
-          <div class="feature-card">
-            <span class="css-logo"><i class="fa-brands fa-css3 fa-10x"></i></span>
-            <div class="feature-card_content">
-              <h3>Lorem Ipsum</h3>
-              <p>Irure cupidatat eu excepteur nisi.</p>
-            </div>
-          </div>
-          <div class="feature-card">
-            <span class="html-logo"><i class="fa-brands fa-html5 fa-10x"></i></span>
-            <div class="feature-card_content">
-              <h3>Lorem Ipsum</h3>
-              <p>Irure cupidatat eu excepteur nisi.</p>
-            </div>
-          </div>
-          <div class="feature-card">
-            <span class="js-logo"><i class="fa-brands fa-js fa-10x"></i></span>
-            <div class="feature-card_content">
-              <h3>Lorem Ipsum</h3>
-              <p>Irure cupidatat eu excepteur nisi.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="section-1_cards">
-      <div class="section-1_header">
-        <h2> Section 1 </h2>
-      </div>
-      <div class="section-1_par">
-        <p>Deserunt ad quis exercitation culpa est consequat consequat do aliqua officia do.
-          Officia deserunt ut laborum voluptate duis veniam mollit do.</p>
-      </div>
-      <div class="card-group">
-        <div class="card">
-          <img src="../Ass_1/images/Python-logo-notext.svg.png" alt="Card Image">
-          <div class="card-content">
-            <h3>Lorem Ipsum</h3>
-            <p>Irure cupidatat eu excepteur nisi.</p>
-            <a href="#" class="button">Action</a>
-          </div>
-        </div>
-        <div class="card">
-          <img src="../Ass_1/images/phpLogo.png" alt="Card Image">
-          <div class="card-content">
-            <h3>Lorem Ipsum</h3>
-            <p>Irure cupidatat eu excepteur nisi.</p>
-            <a href="#" class="button">Action</a>
-          </div>
-        </div>
-        <div class="card">
-          <img src="../Ass_1/images/4373217_java_logo_logos_icon.png" alt="Card Image">
-          <div class="card-content">
-            <h3>Lorem Ipsum</h3>
-            <p>Irure cupidatat eu excepteur nisi.</p>
-            <a href="#" class="button">Action</a>
-          </div>
-        </div>
-        <div class="card">
-          <img src="../Ass_1/images/63065002cd563e1cd1cead28_eaadfe64.png" alt="Card Image">
-          <div class="card-content">
-            <h3>Lorem Ipsum</h3>
-            <p>Irure cupidatat eu excepteur nisi.</p>
-            <a href="#" class="button">Action</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="section-2">
-      <div class="section-2_header">
-        <h3>Testimonials</h3>
-      </div>
-      <div class="testimonial">
-        <div class="scroolMenu">
-          <div class="testimonial-card">
-            <div class="testimonial_content">
-              <div class="card_leftside">
-                <h2 class="testimonial-card_title">Vision</h2>
-                <p class="testimonial-card_subtitle">UI/UX</p>
-                <p class="testimonial_text">Ea esse aliqua occaecat reprehenderit incididunt quis deserunt esse dolore in aliqua.</p>
-                <span><a href"#"><i class="fa-brands fa-facebook fa-2x"></i></a></span>
-                <span><a href="#"><i class="fa-brands fa-linkedin fa-2x"></i></a></span>
-                <span><a href="#"><i class="fa-brands fa-github fa-2x"></i></a></span>
-                <!-- <span><a href="#"><i class="fa-brands fa-instagram"></i></a></span>-->
-              </div>
-              <div class="card_rightside">
-                <img src="./images/personicon.png" alt="logo">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="logo"><a href="#"><img src="./images/logo.png" alt="Logo"></a> </div>
-    <div class="menu_link">
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer_socials">
-      <a href="#" class="insta_"><i class="fa-brands fa-square-instagram fa-2x"></i></a>
-      <a href="#" class="twitter_"><i class="fa-brands fa-twitter-square fa-2x"></i></a>
-      <a href="#" class="github_"><i class="fa-brands fa-github fa-2x"></i></a>
-    </div>
-  </footer>
-</body>
+      </section>
 
+      <section id="challenges" class="section">
+        <div class="section-header">
+          <h2>Reading Challenges</h2>
+          <p>Choose a challenge or mix them for your community.</p>
+        </div>
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <h3>7-Day Sprint</h3>
+            <p>Read 30 minutes a day for a week. Earn a “Momentum” badge.</p>
+          </article>
+          <article class="challenge-card">
+            <h3>Series Finisher</h3>
+            <p>Complete any trilogy in 21 days with checkpoints and rewards.</p>
+          </article>
+          <article class="challenge-card">
+            <h3>Genre Explorer</h3>
+            <p>Finish 5 books across different genres and share reflections.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="community" class="section community">
+        <div class="section-header">
+          <h2>Community + Social Reading</h2>
+          <p>Follow friends, post highlights, and join book circles.</p>
+        </div>
+        <div class="community-grid">
+          <div class="community-card">
+            <h3>Live Discussions</h3>
+            <p>Chat in book rooms while you read, with spoiler-safe settings.</p>
+          </div>
+          <div class="community-card">
+            <h3>Shared Highlights</h3>
+            <p>Save quotes, annotate together, and export to Notion or Drive.</p>
+          </div>
+          <div class="community-card">
+            <h3>Book Clubs</h3>
+            <p>Host weekly clubs with schedules, polls, and recap summaries.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="section">
+        <div class="section-header">
+          <h2>Profile & Settings</h2>
+          <p>Customize your reader, privacy, and storage preferences.</p>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Profile</h3>
+            <p>Track streaks, badges, reading goals, and daily summaries.</p>
+          </div>
+          <div class="settings-card">
+            <h3>Sync & Storage</h3>
+            <p>Toggle local cache sizes, Drive sync frequency, and offline mode.</p>
+          </div>
+          <div class="settings-card">
+            <h3>Accessibility</h3>
+            <p>Font scaling, dyslexia-friendly typefaces, and voice guidance.</p>
+          </div>
+          <div class="settings-card">
+            <h3>Firebase</h3>
+            <p>Realtime reading analytics, authentication, and cloud backup.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <h3>Readverse</h3>
+        <p>Designed for Android with Kotlin + Firebase + Drive sync.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#library">Library</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#community">Community</a>
+      </div>
+      <div class="footer-links">
+        <a href="#settings">Settings</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </footer>
+  </body>
 </html>
